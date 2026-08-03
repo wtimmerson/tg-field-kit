@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>Timmerson Group — Field Kit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TG Field Kit">
+<meta name="theme-color" content="#2D3238">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' fill='%232D3238'/%3E%3Crect x='24' y='24' width='132' height='132' fill='none' stroke='%23C9962E' stroke-width='6'/%3E%3Ctext x='90' y='118' font-family='Georgia,serif' font-size='64' font-weight='700' fill='%23C9962E' text-anchor='middle'%3ETG%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --charcoal:#2D3238;--charcoal-2:#3A4149;--gold:#C9962E;--gold-soft:#E7C57C;
+    --paper:#F7F6F3;--ink:#20242A;--line:#D8D5CE;--win:#2E7D57;--warn:#B23B3B;
+    --nav-h:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:var(--charcoal);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .app{max-width:520px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));}
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:var(--charcoal);color:#fff;padding:14px 18px;
+    display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold);padding-top:calc(14px + env(safe-area-inset-top));}
+  .mono{width:38px;height:38px;flex:0 0 38px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;color:var(--gold);font-family:Georgia,serif;letter-spacing:.5px;}
+  header .co{font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
+  header h1{font-size:17px;font-weight:700;}
+  /* pages */
+  .page{display:none;padding:18px;}
+  .page.active{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  h2.sec{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--charcoal);border-bottom:2px solid var(--gold);
+    padding-bottom:6px;margin:22px 0 12px;font-weight:700;}
+  h2.sec:first-child{margin-top:2px;}
+  /* offer hero */
+  .hero{background:var(--charcoal-2);color:#fff;border-radius:14px;padding:22px;text-align:center;border:1px solid rgba(201,150,46,.35);}
+  .hero .amt{font-size:54px;font-weight:800;color:var(--gold);line-height:1;}
+  .hero .amt span{font-size:24px;vertical-align:top;}
+  .hero .per{font-size:12px;letter-spacing:1.5px;color:#c7ccd2;margin-top:4px;text-transform:uppercase;}
+  .hero .desc{font-size:15px;margin-top:14px;color:#e8eaed;}
+  .hero .desc em{color:var(--gold-soft);font-style:normal;font-weight:700;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px;}
+  .chip{font-size:11.5px;background:rgba(255,255,255,.08);border:1px solid rgba(201,150,46,.3);color:#e8eaed;padding:5px 11px;border-radius:20px;}
+  .oneliner{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:14px;color:#3a3f46;}
+  .oneliner b{color:var(--charcoal);}
+  /* table */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px;}
+  thead th{background:var(--charcoal);color:#fff;text-align:left;padding:9px 10px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:600;}
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--line);}
+  tbody tr:nth-child(even){background:#fff;}
+  tbody tr.us{background:rgba(201,150,46,.13);}
+  tbody tr.us td{font-weight:700;}
+  .prov{font-weight:700;color:var(--charcoal);}
+  .g{color:var(--win);font-weight:600;}.r{color:var(--warn);font-weight:600;}
+  /* savings */
+  .savings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+  .save{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:12px;}
+  .save .vs{font-size:10.5px;color:#7a7f86;text-transform:uppercase;letter-spacing:.4px;}
+  .save .n{font-size:20px;font-weight:800;color:var(--charcoal);margin-top:2px;}
+  .save .n small{font-size:11px;color:var(--win);font-weight:700;}
+  .save .d{font-size:11px;color:#7a7f86;margin-top:2px;}
+  /* competitor cards */
+  .comp{background:#fff;border:1px solid var(--line);border-left:4px solid var(--charcoal);border-radius:10px;padding:13px 15px;margin-bottom:11px;}
+  .comp.easy{border-left-color:var(--win);}
+  .comp h3{font-size:14px;color:var(--charcoal);display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .pill{font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap;}
+  .pill.win{background:rgba(46,125,87,.14);color:var(--win);}
+  .pill.close{background:rgba(201,150,46,.18);color:#9a7016;}
+  .comp p{font-size:12.5px;color:#444;margin-top:6px;}
+  .comp p .k{color:var(--charcoal);font-weight:700;}
+  /* talk tracks */
+  .track{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;}
+  .track .q{color:var(--charcoal);font-weight:700;font-size:13.5px;}
+  .track .a{font-size:13px;color:#444;margin-top:5px;border-left:3px solid var(--gold);padding-left:10px;}
+  .rules{background:var(--charcoal);color:#e8eaed;border-radius:12px;padding:16px 18px;margin-top:16px;}
+  .rules .rt{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px;}
+  .rules div.r2{font-size:13.5px;margin:7px 0;}
+  .rules .num{color:var(--gold);font-weight:800;margin-right:7px;}
+  /* coverage check */
+  label{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--charcoal);font-weight:700;display:block;margin-bottom:7px;}
+  #addr{width:100%;font-size:16px;padding:13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none;}
+  #addr:focus{border-color:var(--gold);}
+  .hint{font-size:11.5px;color:#7a7f86;margin-top:7px;}
+  .primary{width:100%;margin-top:14px;background:var(--gold);color:#231a06;border:none;border-radius:10px;padding:15px;font-size:15.5px;font-weight:800;cursor:pointer;}
+  .primary:active{transform:translateY(1px);}
+  .primary small{font-weight:600;opacity:.75;font-size:12px;}
+  .sub{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a7f86;font-weight:700;margin:18px 0 9px;text-align:center;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .cbtn{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 8px;font-size:13.5px;font-weight:700;color:var(--charcoal);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .cbtn:active{transform:translateY(1px);}
+  .cbtn.us{border-color:var(--gold);background:rgba(201,150,46,.1);}
+  .cbtn .t{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:20px;letter-spacing:.3px;}
+  .t.fiber{background:rgba(46,125,87,.14);color:var(--win);}.t.cable{background:rgba(178,59,59,.12);color:var(--warn);}.t.ours{background:var(--gold);color:#231a06;}
+  .read{background:var(--charcoal-2);color:#e8eaed;border-radius:12px;padding:15px 16px;margin-top:18px;}
+  .read .rt{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:9px;}
+  .read div.li{font-size:12.5px;margin:7px 0;display:flex;gap:9px;align-items:flex-start;}
+  .read .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:5px;}
+  .dot.g{background:var(--gold);}.dot.w{background:var(--win);}.dot.r{background:var(--warn);}
+  .note{font-size:11px;color:#7a7f86;margin-top:14px;text-align:center;line-height:1.6;}
+  /* bottom nav */
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+    background:var(--charcoal);border-top:1px solid rgba(201,150,46,.3);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30;}
+  .tab{flex:1;background:none;border:none;color:#8b9199;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:10.5px;font-weight:600;letter-spacing:.3px;}
+  .tab svg{width:22px;height:22px;stroke:#8b9199;fill:none;stroke-width:2;}
+  .tab.on{color:var(--gold);}
+  .tab.on svg{stroke:var(--gold);}
+  #toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+    background:var(--charcoal);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;border:1px solid var(--gold);z-index:40;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  #toast .chk{color:var(--gold-soft);}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mono">TG</div>
+    <div>
+      <div class="co">Timmerson Group</div>
+      <h1 id="ptitle">Field Kit</h1>
+    </div>
+  </header>
+
+  <!-- OFFER -->
+  <section class="page active" id="p-offer">
+    <div class="hero">
+      <div class="amt"><span>$</span>49<span>.99</span></div>
+      <div class="per">per month · 3-year lock</div>
+      <div class="desc">1 Gig fiber, <em>symmetrical</em> up &amp; down. Locked 3 years. <em>$50</em> off the first bill.</div>
+      <div class="chips"><span class="chip">Free router</span><span class="chip">Free install</span><span class="chip">No data caps</span><span class="chip">No contract</span></div>
+    </div>
+    <div class="oneliner"><b>The pitch in one line:</b> You're the cheapest gig on the street, it's fiber not cable, and the price can't move for three years. Nobody else can say all three.</div>
+    <h2 class="sec">The Math That Closes</h2>
+    <div class="savings">
+      <div class="save"><div class="vs">vs AT&amp;T Fiber</div><div class="n">$360<small>/yr</small></div><div class="d">~$30/mo cheaper</div></div>
+      <div class="save"><div class="vs">vs Frontier</div><div class="n">$300<small>/yr</small></div><div class="d">~$25/mo cheaper</div></div>
+      <div class="save"><div class="vs">vs Xfinity</div><div class="n">$300<small>/yr</small></div><div class="d">+ no cap, no $14 box</div></div>
+      <div class="save"><div class="vs">vs Spectrum yr 2</div><div class="n">$660<small>/yr</small></div><div class="d">~$55/mo cheaper</div></div>
+    </div>
+    <div class="oneliner" style="border-left-color:var(--win);"><b>Win most doors with one move:</b> run the address first (Check tab). In a lot of these new builds, we're the only fiber to the home. When that's true, half the sale is done before you knock.</div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="page" id="p-compare">
+    <h2 class="sec">1 Gig — Side by Side</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Provider</th><th>Price</th><th>Type</th><th>Upload</th><th>After Yr 1</th></tr></thead>
+        <tbody>
+          <tr class="us"><td class="prov">Joink</td><td>$49.99</td><td class="g">Fiber</td><td class="g">Symmetric</td><td class="g">Locked</td></tr>
+          <tr><td class="prov">AT&amp;T</td><td>$80</td><td class="g">Fiber</td><td>Symmetric</td><td>Stable</td></tr>
+          <tr><td class="prov">Frontier</td><td>$74.99</td><td class="g">Fiber</td><td>Symmetric</td><td>Locked</td></tr>
+          <tr><td class="prov">Spectrum</td><td>$60</td><td class="r">Cable</td><td class="r">Slow</td><td class="r">→ $105</td></tr>
+          <tr><td class="prov">Xfinity</td><td>$75</td><td class="r">Cable</td><td class="r">Slow</td><td class="r">Jumps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Xfinity also has a 1.2 TB data cap ($30/mo to remove) + $14/mo box rental.</p>
+
+    <h2 class="sec">How to Win Each One</h2>
+    <div class="comp easy"><h3>Xfinity <span class="pill win">Easiest</span></h3><p><span class="k">Weak spots:</span> slow uploads, 1.2 TB data cap, $14/mo box rental (~$168/yr).</p><p><span class="k">Win:</span> cheaper, symmetrical, no cap, no rental, and it's fiber.</p></div>
+    <div class="comp easy"><h3>Spectrum <span class="pill win">Win on Yr 2</span></h3><p><span class="k">Weak spot:</span> the promo. Their gig jumps $60 → $105 after 12 months.</p><p><span class="k">Win:</span> show the month-13 number next to your locked $49.99.</p></div>
+    <div class="comp"><h3>Frontier <span class="pill close">Closest</span></h3><p><span class="k">Challenge:</span> also fiber, price-locked.</p><p><span class="k">Win:</span> $25/mo cheaper, and you're <span class="k">local Indiana</span>, not a national call center. Run the address — often not built here.</p></div>
+    <div class="comp"><h3>AT&amp;T <span class="pill close">Don't fight brand</span></h3><p><span class="k">Challenge:</span> national satisfaction leader.</p><p><span class="k">Win:</span> $30/mo cheaper, availability (often the only fiber to these new homes), and local service.</p></div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section class="page" id="p-scripts">
+    <h2 class="sec">Talk Tracks</h2>
+    <div class="track"><div class="q">"I already have Xfinity."</div><div class="a">How's your upload and that data cap treating you? Ours are symmetrical, no cap, no box rental, fiber not cable — and cheaper.</div></div>
+    <div class="track"><div class="q">"Spectrum's cheaper."</div><div class="a">For the first year. It jumps to over a hundred after that, same speed. Ours is locked at $49.99 for three years — let me show you month thirteen.</div></div>
+    <div class="track"><div class="q">"Never heard of Joink."</div><div class="a">We're Indiana, based in Terre Haute — the ones laying the fiber in your neighborhood. Something goes wrong, you get a local person, not a call center.</div></div>
+    <div class="track"><div class="q">"What about AT&amp;T or Frontier?"</div><div class="a">Good companies. First let's see if they even reach your address — a lot of these new homes they haven't built to. Second, we're local and cheaper: a full gig at $49.99 locked three years.</div></div>
+    <div class="track"><div class="q">"Is that price going to jump on me?"</div><div class="a">No. Locked at $49.99 for three full years, plus $50 off your first bill.</div></div>
+    <div class="rules">
+      <div class="rt">Two Rules Above All</div>
+      <div class="r2"><span class="num">1</span>Finish the paperwork on the spot.</div>
+      <div class="r2"><span class="num">2</span>If it doesn't fit the customer, walk.</div>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="page" id="p-check">
+    <h2 class="sec">Coverage Check</h2>
+    <label for="addr">Customer address</label>
+    <input id="addr" type="text" placeholder="123 Main St, Avon, IN 46123" autocomplete="off" autocapitalize="words">
+    <div class="hint">Type the address, tap a button. We copy it and open the checker — just paste and search.</div>
+    <button class="primary" onclick="run('https://broadbandmap.fcc.gov/location-summary')">🔎 Run Full Check <small>(all providers)</small></button>
+    <div class="sub">Or check one provider</div>
+    <div class="grid">
+      <button class="cbtn us" onclick="run('https://www.joink.com')"><span class="t ours">US</span>Joink</button>
+      <button class="cbtn" onclick="run('https://www.att.com/internet/')"><span class="t fiber">Fiber</span>AT&amp;T</button>
+      <button class="cbtn" onclick="run('https://go.frontier.com')"><span class="t fiber">Fiber</span>Frontier</button>
+      <button class="cbtn" onclick="run('https://www.xfinity.com')"><span class="t cable">Cable</span>Xfinity</button>
+      <button class="cbtn" onclick="run('https://www.spectrum.com')"><span class="t cable">Cable</span>Spectrum</button>
+      <button class="cbtn" onclick="run('https://broadbandnow.com')"><span class="t">Backup</span>BroadbandNow</button>
+    </div>
+    <div class="read">
+      <div class="rt">How to read it</div>
+      <div class="li"><span class="dot g"></span><span><strong>Only fiber is ours</strong> → half the sale is done. Lead with it.</span></div>
+      <div class="li"><span class="dot w"></span><span><strong>They have only cable/DSL</strong> → you've got the better tech. Go to Compare.</span></div>
+      <div class="li"><span class="dot r"></span><span><strong>Competitor fiber is there too</strong> → price + local. $49.99 locked 3 yrs still wins.</span></div>
+    </div>
+    <div class="note">FCC map lags new builds — confirm the competitor on their own site, and confirm our side on Joink.</div>
+  </section>
+
+  <!-- NAV -->
+  <nav>
+    <button class="tab on" data-p="offer" onclick="go('offer','Field Kit',this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Offer</button>
+    <button class="tab" data-p="compare" onclick="go('compare','Compare',this)">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="13" y="8" width="3" height="10"/><rect x="18" y="5" width="2" height="13"/></svg>Compare</button>
+    <button class="tab" data-p="scripts" onclick="go('scripts','Talk Tracks',this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Scripts</button>
+    <button class="tab" data-p="check" onclick="go('check','Coverage Check',this)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Check</button>
+  </nav>
+</div>
+
+<div id="toast"><span class="chk">✓</span> Address copied — paste it into the search box</div>
+
+<script>
+  function go(p, title, el){
+    document.querySelectorAll('.page').forEach(function(s){s.classList.remove('active');});
+    document.getElementById('p-'+p).classList.add('active');
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+    el.classList.add('on');
+    document.getElementById('ptitle').textContent = title;
+    window.scrollTo(0,0);
+  }
+  function run(url){
+    var a = document.getElementById('addr').value.trim();
+    if(a){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(a);}
+        else{var t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}
+        var el=document.getElementById('toast');el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2200);
+      }catch(e){}
+    }
+    window.open(url,'_blank','noopener');
+  }
+</script>
+</body>
+</html>
